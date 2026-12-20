@@ -14,3 +14,35 @@ where o.order_status = 'delivered'
 and date_format(o.order_date,'%y-%m') in ('2025-01','2025-02')
 and o.marketing_channel in ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search') 
 group by o.marketing_channel, month)select * from channel_monthly order by marketing_channel, month;
+
+# 老用户流失数
+select date_format(last_order_date,'%Y-%m') as month ,customer_segment,count(distinct customer_id) as last_count 
+from customers where date_format(last_order_date,'%Y-%m')='2025-01' 
+and acquisition_channel in ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search') 
+group by month,customer_segment;
+
+# 1月新用户订单数与新用户数
+with first_login as (
+select distinct  customer_id 
+from customers 
+where date_format(customer_signup_date,'%Y-%m')='2025-01' 
+and acquisition_channel in ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search')),
+order_second as (
+select order_id,customer_id from orders 
+where date_format(order_date,'%Y-%m')='2025-01' 
+and marketing_channel in('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search') and order_status='Delivered')
+select count(os.order_id) from order_second os  join first_login fl on os.customer_id=fl.customer_id;
+
+# 2月新用户订单数与新用户数
+with first_login as (
+select distinct  customer_id 
+from customers
+where date_format(customer_signup_date,'%Y-%m')='2025-02' 
+and acquisition_channel in ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search')),
+order_second as (
+select order_id,customer_id 
+from orders 
+where date_format(order_date,'%Y-%m')='2025-02' 
+and marketing_channel in('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search') 
+and order_status='Delivered')
+select count(os.order_id) from order_second os  join first_login fl on os.customer_id=fl.customer_id;
