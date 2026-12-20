@@ -97,6 +97,7 @@
 |老用户订单数|1,183|987|
 |老用户流失数|—|301|
 |其中高净值流失订单|—|88|
+
 **营销活动**
 - 1–2 月仅 Affiliate、Paid Search、Email Marketing 有活动；
 - ROI 基本为正，仅 Paid Search 1 月轻微亏损（-0.136）；
