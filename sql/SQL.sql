@@ -59,30 +59,70 @@ and acquisition_channel in ('Organic Search','Social Media - Facebook','Affiliat
 group by month,customer_segment;
 
 # 1月新用户订单数与新用户数
-with first_login as (
-select distinct  customer_id 
-from customers 
-where date_format(customer_signup_date,'%Y-%m')='2025-01' 
-and acquisition_channel in ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search')),
-order_second as (
-select order_id,customer_id from orders 
-where date_format(order_date,'%Y-%m')='2025-01' 
-and marketing_channel in('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search') and order_status='Delivered')
-select count(os.order_id) from order_second os  join first_login fl on os.customer_id=fl.customer_id;
+WITH first_login AS (
+    SELECT DISTINCT customer_id
+    FROM customers
+    WHERE 
+        customer_signup_date >= '2025-01-01' 
+        AND customer_signup_date < '2025-02-01'
+        AND acquisition_channel IN (
+            'Organic Search',
+            'Social Media - Facebook',
+            'Affiliate',
+            'Email Marketing',
+            'Paid Search')
+),
+month_orders AS (
+    SELECT 
+        order_id, 
+        customer_id
+    FROM orders
+    WHERE 
+        order_date >= '2025-01-01' 
+        AND order_date < '2025-02-01'
+        AND order_status = 'Delivered'
+        AND marketing_channel IN ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search')
+)
+SELECT 
+    COUNT(DISTINCT mo.order_id) AS 新用户当月订单数,
+    COUNT(DISTINCT mo.customer_id) AS 当月下单新用户数,
+    (SELECT COUNT(*) FROM first_login) AS 当月新用户总数
+FROM month_orders mo
+INNER JOIN first_login fl 
+    ON mo.customer_id = fl.customer_id;
 
 # 2月新用户订单数与新用户数
-with first_login as (
-select distinct  customer_id 
-from customers
-where date_format(customer_signup_date,'%Y-%m')='2025-02' 
-and acquisition_channel in ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search')),
-order_second as (
-select order_id,customer_id 
-from orders 
-where date_format(order_date,'%Y-%m')='2025-02' 
-and marketing_channel in('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search') 
-and order_status='Delivered')
-select count(os.order_id) from order_second os  join first_login fl on os.customer_id=fl.customer_id;
+WITH first_login AS (
+    SELECT DISTINCT customer_id
+    FROM customers
+    WHERE 
+        customer_signup_date >= '2025-02-01' 
+        AND customer_signup_date < '2025-03-01'
+        AND acquisition_channel IN (
+            'Organic Search',
+            'Social Media - Facebook',
+            'Affiliate',
+            'Email Marketing',
+            'Paid Search')
+),
+month_orders AS (
+    SELECT 
+        order_id, 
+        customer_id
+    FROM orders
+    WHERE 
+        order_date >= '2025-02-01' 
+        AND order_date < '2025-03-01'
+        AND order_status = 'Delivered'
+        AND marketing_channel IN ('Organic Search','Social Media - Facebook','Affiliate','Email Marketing','Paid Search')
+)
+SELECT 
+    COUNT(DISTINCT mo.order_id) AS 新用户当月订单数,
+    COUNT(DISTINCT mo.customer_id) AS 当月下单新用户数,
+    (SELECT COUNT(*) FROM first_login) AS 当月新用户总数
+FROM month_orders mo
+INNER JOIN first_login fl 
+    ON mo.customer_id = fl.customer_id;
 
 #高净值客户1月订单数和销售额
 with premium as(
