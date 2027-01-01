@@ -191,7 +191,8 @@ MySQL-Business-analysis/
 │   └── 印度电商销售下滑归因分析报告.pdf
 └── images/
     ├── monthly_trend.png
-    ├── channel_decline.png
+    ├── monthly_trend(1).png
     ├── volume_price.png
+    ├── volume_price(1).png
     └── high_value_channel.png
 ```
